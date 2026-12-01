@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAHUB – Hotelová akadémia Košice</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'><rect x='1' y='1' width='12' height='12' rx='3' fill='%23e5483f'/><path d='M21 1l7 12H14z' fill='%232f54f5'/><circle cx='7' cy='21' r='6' fill='%23fbcf36'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--ink:#0c1636;--mut:#66708f;--line:#e8ebf4;--soft:#f5f6fb;--blue:#2f54f5;--red:#e5483f;--yel:#fbcf36}
+*{box-sizing:border-box;margin:0}
+body{font:500 15px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.w{max-width:960px;margin:0 auto;padding:0 20px 64px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{padding-bottom:0}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.tabs{display:flex;gap:4px}
+.tabs a{padding:8px 14px;border-radius:99px;font-weight:700;color:var(--mut)}
+.tabs a.on{background:var(--ink);color:#fff}
+.av{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;justify-self:end}
+h1{font-size:clamp(32px,7vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:28px 0 6px}
+h2{font-size:22px;font-weight:800;margin:32px 0 14px}
+h3{font-size:17px;font-weight:800}
+.mut,small{color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 24px rgba(12,22,54,.05)}
+.two{display:grid;gap:16px;grid-template-columns:1.6fr 1fr;margin-top:20px}
+.two2{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.hero{background:var(--ink);color:#fff;border-radius:24px;padding:28px;position:relative;overflow:hidden;min-height:170px}
+.hero:after{content:"";position:absolute;right:-34px;bottom:-56px;width:150px;height:150px;border-radius:50%;background:var(--yel)}
+.hero h2{margin:12px 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.1}
+.hero p{opacity:.8;max-width:34ch;margin-bottom:18px}
+.pill{background:rgba(255,255,255,.14);padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:40px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--soft);font-weight:800;font-size:14px}
+.btn.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.y{background:var(--yel);border-color:var(--yel)}
+.btn.o{background:#fff}
+.btn.red{color:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.w{width:100%;margin-top:10px}
+.hrs{display:flex;align-items:center;gap:18px}
+.note{background:#fdf3c4;border-radius:14px;padding:14px 18px;margin-top:16px}
+.search{width:100%;margin-top:22px;height:46px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-weight:700;font-size:13px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.ev{display:flex;gap:14px;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.ev:hover{border-color:var(--blue)}
+.dd{flex:none;width:54px;height:60px;border-radius:14px;display:grid;place-content:center;text-align:center;font-size:12px;font-weight:800;line-height:1.1}
+.dd b{font-size:22px}
+.eb{flex:1;min-width:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:800;margin-bottom:4px}
+.ch{background:var(--soft);border-radius:6px;padding:1px 7px;color:var(--mut)}
+.ch.g{background:#dff6e6;color:#17803d}
+.ch.b{background:#e8ecfd;color:var(--blue)}
+.ev h3{font-size:16px}
+.bar{display:block;height:5px;border-radius:9px;background:var(--soft);margin:8px 0 2px;overflow:hidden}
+.bar u{display:block;height:100%;background:var(--blue);border-radius:9px}
+.empty{grid-column:1/-1;text-align:center;padding:36px 16px;border-radius:18px;background:var(--soft);color:var(--mut);font-weight:700}
+.back{display:inline-block;margin:24px 0 12px;color:var(--blue);font-weight:800}
+.evh{border-radius:24px;padding:28px;min-height:190px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.evh h1{margin:8px 0 0;position:relative}
+.tag{align-self:flex-start;background:#fff;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;position:relative}
+.s1{position:absolute;right:-20px;bottom:-30px}
+.s2{position:absolute;right:150px;top:22px}
+.info{background:#e8ecfd;border-radius:14px;padding:14px 18px;margin:16px 0}
+.info ul{padding-left:20px;margin-top:6px}
+.pos{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pos>div{flex:1}
+.side dl{display:grid;gap:14px}
+.side dt{font-size:12px;color:var(--mut);font-weight:700}
+.side dd{font-weight:800}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ib{height:38px;min-width:38px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:800;padding:0 12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.cal>b{text-align:center;font-size:12px;color:var(--mut)}
+.day{min-height:78px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px;text-align:left;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day.sel{background:var(--soft);border-color:var(--ink)}
+.day span{font-weight:800;font-size:13px;width:22px;height:22px;display:grid;place-items:center}
+.day.today span{background:var(--blue);color:#fff;border-radius:50%}
+.day em{font-style:normal;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;gap:14px;padding:12px 8px;border-bottom:1px solid var(--line)}
+.row>div{flex:1}
+.row small{display:block}
+.row.me{background:#e8ecfd;border-radius:12px}
+.rk{width:26px;text-align:center;font-weight:800;color:var(--mut)}
+.bds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bd{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--soft);opacity:.45;filter:grayscale(1)}
+.bd.on{opacity:1;filter:none;background:#fdf3c4}
+.bd small{display:block;font-size:12px}
+label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:12px}
+input:not(.search){display:block;width:100%;height:44px;margin-top:4px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600}
+.authw{max-width:420px;margin:0 auto;padding-top:48px}
+.authw .card{margin-top:20px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--red);font-weight:700;min-height:20px;margin-top:10px}
+.link{background:none;border:0;color:var(--blue);font-weight:800;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1}
+@media(max-width:700px){.nav{grid-template-columns:1fr auto}.tabs{grid-row:2;grid-column:1/-1;justify-content:space-between;padding-bottom:8px}.tabs a{padding:8px 10px}.two,.two2{grid-template-columns:1fr}.day{min-height:56px}.day em{font-size:0;padding:0;width:7px;height:7px;border-radius:50%;background:currentColor!important}.s2{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header hidden><div class="w nav"><a class="logo" href="#/"></a><nav class="tabs" id="tabs" aria-label="Hlavná navigácia"></nav><a class="av" id="me" href="#/profil" aria-label="Profil"></a></div></header>
+<main class="w" id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== Nastavenia a akcie (uprav podľa potreby) ===== */
+const GOAL=40,NOTICE=['Vitaj v HAHUB','Prihlasuj sa na akcie, vyber si pozíciu a zbieraj praktické hodiny.'];
+const EV=[
+{id:'ws',t:'Vianočný workshop',c:'skola',k:'Workshop',d:'2026-12-03',tm:'14:00',pl:'Učebňa 12',h:3,info:'Praktický workshop pre žiakov – vianočné menu a servis.',tips:['Prines si pracovnú zásteru.'],pos:{Kuchár:6,Hostiteľ:4}},
+{id:'sv',t:'Svadba',c:'prax',k:'Svadba',d:'2026-12-15',tm:'16:00',pl:'Veľká sála',h:8,info:'Súkromná svadobná hostina v priestoroch Hotelovej akadémie Košice. Prihlasuje sa personál obsluhy.',tips:['Obsluha bude zabezpečená.','Prístup len pre pozvaných hostí.','Personál: dochvíľnosť a dodržanie dress code.'],pos:{Čašník:6,Barman:2,Kuchár:4,Hostiteľ:2}},
+{id:'ko',t:'Vianočný koncert',c:'spolocenske',k:'Koncert',d:'2026-12-19',tm:'17:00',pl:'Aula školy',h:4,info:'Tradičný vianočný koncert žiakov a učiteľov školy.',tips:['Vstup voľný.'],pos:{Hostiteľ:4,Technika:3}},
+{id:'sg',t:'Silvestrovská gala večera',c:'prax',k:'Banket',d:'2026-12-31',tm:'19:00',pl:'Reštaurácia akadémie',h:8,info:'Slávnostná večera na rozlúčku s rokom.',tips:['Dress code: formálny.'],pos:{Čašník:7,Barman:2,Kuchár:4,Hostiteľ:2}}
+];
+/* ===== Dáta (zatiaľ v prehliadači; neskôr sa vymení za databázu) ===== */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db={users:{},signups:[],me:null};
+try{db=Object.assign(db,JSON.parse(localStorage.getItem('hahub.v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('hahub.v1',JSON.stringify(db))}catch(e){}};
+const sha=async s=>crypto.subtle?[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join(''):s;
+/* ===== Pomocné ===== */
+const CAT={prax:{n:'Prax',c:'#e5483f',b:'#fde4e1',s:'sq'},skola:{n:'Škola',c:'#2f54f5',b:'#e8ecfd',s:'tr'},spolocenske:{n:'Spoločenské',c:'#8a6a00',b:'#fdf3c4',s:'ci'}};
+const SH={sq:'<rect width="10" height="10" rx="2.5" fill="#e5483f"/>',tr:'<path d="M5 0l5 10H0z" fill="#2f54f5"/>',ci:'<circle cx="5" cy="5" r="5" fill="#fbcf36"/>'},AC={sq:'ci',tr:'sq',ci:'sq'};
+const shape=(s,z=14)=>`<svg width="${z}" height="${z}" viewBox="0 0 10 10" aria-hidden="true">${SH[s]}</svg>`;
+const LOGO='<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="3" fill="#e5483f"/><path d="M21 1l7 12H14z" fill="#2f54f5"/><circle cx="7" cy="21" r="6" fill="#fbcf36"/></svg>';
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),up1=s=>s[0].toUpperCase()+s.slice(1);
+const dt=e=>new Date(e.d+'T'+e.tm),past=e=>dt(e)<new Date(),long=e=>dt(e).toLocaleDateString('sk-SK',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const cap=e=>Object.values(e.pos).reduce((a,b)=>a+b,0),taken=(e,p)=>db.signups.filter(s=>s.e===e.id&&(!p||s.pos===p)).length;
+const mine=u=>db.signups.filter(s=>s.u===u),evOf=u=>mine(u).map(s=>EV.find(e=>e.id===s.e)).filter(Boolean);
+const done=u=>evOf(u).filter(past),hours=u=>done(u).reduce((a,e)=>a+e.h,0),ini=u=>((u.first[0]||'')+(u.last[0]||'')).toUpperCase();
+const ring=(h,z=96)=>{const r=40,C=2*Math.PI*r,p=Math.min(h/GOAL,1);return `<svg width="${z}" height="${z}" viewBox="0 0 100 100" role="img" aria-label="${h} z ${GOAL} hodín"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#e8ebf4" stroke-width="9"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="#2f54f5" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 50 50)"/><text x="50" y="54" text-anchor="middle" font-size="24" font-weight="800" fill="#0c1636">${h}</text><text x="50" y="71" text-anchor="middle" font-size="11" fill="#66708f">h</text></svg>`};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+const ics=e=>{const f=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),s=dt(e),n=new Date(s.getTime()+e.h*36e5);const t=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','UID:'+e.id+'@hahub','DTSTAMP:'+f(new Date()),'DTSTART:'+f(s),'DTEND:'+f(n),'SUMMARY:'+e.t,'LOCATION:'+e.pl,'END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download=e.id+'.ics';a.click()};
+/* ===== Stránky ===== */
+const F={q:'',s:'up',c:''},A={reg:!Object.keys(db.users).length},T=new Date(),cal={y:T.getFullYear(),m:T.getMonth(),sel:ymd(T)};
+const card=e=>{const c=CAT[e.c],d=dt(e),f=cap(e)-taken(e),m=db.signups.find(s=>s.e===e.id&&s.u===db.me);return `<a class="ev" href="#/akcia/${e.id}"><div class="dd" style="background:${c.b};color:${c.c}"><b>${d.getDate()}</b>${d.toLocaleDateString('sk-SK',{month:'short'}).replace('.','')}</div><div class="eb"><div class="chips"><span style="color:${c.c}">${esc(e.k)}</span>${past(e)?'<span class="ch">Prebehlo</span>':f?`<span class="ch g">${f} ${f===1?'voľné miesto':f<5?'voľné miesta':'voľných miest'}</span>`:'<span class="ch">Obsadené</span>'}<span class="ch">${e.h} h praxe</span>${m?`<span class="ch b">Prihlásený: ${esc(m.pos)}</span>`:''}</div><h3>${esc(e.t)}</h3><small>${e.tm} · ${esc(e.pl)}</small><i class="bar"><u style="width:${100*taken(e)/cap(e)}%"></u></i></div></a>`};
+const list=()=>{const q=F.q.trim().toLowerCase(),r=EV.filter(e=>(!F.c||e.c===F.c)&&(!q||(e.t+e.pl+e.k+CAT[e.c].n).toLowerCase().includes(q))&&({up:!past(e),free:!past(e)&&cap(e)>taken(e),mine:db.signups.some(s=>s.e===e.id&&s.u===db.me),past:past(e)}[F.s])).sort((a,b)=>F.s==='past'?dt(b)-dt(a):dt(a)-dt(b));return r.length?r.map(card).join(''):'<div class="empty">Nič sme nenašli. Skús iný filter alebo vyhľadávanie.</div>'};
+const chips=()=>[['up','Nadchádzajúce'],['free','Voľné miesta'],['mine','Moje'],['past','Minulé']].map(([k,n])=>`<button class="chip${F.s===k?' on':''}" aria-pressed="${F.s===k}" data-a="st" data-v="${k}">${n}</button>`).join('')+Object.entries(CAT).map(([k,c])=>`<button class="chip${F.c===k?' on':''}" aria-pressed="${F.c===k}" data-a="ct" data-v="${k}">${shape(c.s,10)}${c.n}</button>`).join('');
+function home(){const u=db.users[db.me],h=hours(db.me),n=mine(db.me).length,nx=evOf(db.me).filter(e=>!past(e)).sort((a,b)=>dt(a)-dt(b))[0],left=Math.max(GOAL-h,0);
+return `<h1>Ahoj, ${esc(u.first)}.</h1><p class="mut">${n?`Počet tvojich prihlásení: ${n}.`:'Zatiaľ nemáš žiadnu akciu. Vyber si prvú.'}</p>
+<div class="two"><div class="hero"><span class="pill">${nx?'Najbližšia akcia':'Začni tu'}</span>${nx?`<h2>${esc(nx.t)}</h2><p>${long(nx)} · ${nx.tm} · ${esc(nx.pl)}</p><a class="btn y" href="#/akcia/${nx.id}">Detail akcie</a>`:'<h2>Prvá akcia ťa čaká</h2><p>Vyber pozíciu, odpracuj hodiny a vyšplhaj sa v rebríčku.</p><button class="btn y" data-a="go">Pozrieť akcie</button>'}</div>
+<div class="card hrs">${ring(h)}<div><h3>Praktické hodiny</h3><small>${left?`Do cieľa ${GOAL} h ti chýba ${left} h.`:'Cieľ je splnený.'}</small></div></div></div>
+<div class="note"><b>${NOTICE[0]}</b><br>${NOTICE[1]}</div>
+<input class="search" id="q" type="search" placeholder="Hľadať akciu, miesto alebo kategóriu" aria-label="Hľadať akciu" value="${esc(F.q)}"><div class="chips2" id="chips">${chips()}</div><div class="grid" id="grid">${list()}</div>`}
+function detail(id){const e=EV.find(x=>x.id===id);if(!e)return '<a class="back" href="#/">← Späť</a><div class="empty">Táto akcia neexistuje.</div>';
+const c=CAT[e.c],pa=past(e),mp=db.signups.find(s=>s.e===id&&s.u===db.me);
+const rows=Object.entries(e.pos).map(([p,k])=>{const x=taken(e,p);return `<div class="pos"><div><b>${esc(p)}</b><i class="bar"><u style="width:${100*x/k}%"></u></i><small>${x} z ${k} miest</small></div>${pa?'<button class="btn" disabled>Prebehlo</button>':mp&&mp.pos===p?`<button class="btn o" data-a="leave" data-e="${id}">Odhlásiť sa</button>`:x>=k?'<button class="btn" disabled>Obsadené</button>':`<button class="btn b" data-a="join" data-e="${id}" data-p="${esc(p)}">${mp?'Presunúť sem':'Prihlásiť sa'}</button>`}</div>`}).join('');
+return `<a class="back" href="#/">← Späť</a><div class="evh" style="background:${c.b}"><span class="s1">${shape(c.s,170)}</span><span class="s2">${shape(AC[c.s],44)}</span><span class="tag" style="color:${c.c}">${c.n} · ${esc(e.k)}</span><h1>${esc(e.t)}</h1></div>
+<div class="two"><div><p class="mut">${esc(e.info)}</p><div class="info"><b>Dôležité informácie</b><ul>${e.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><h2>Pozície</h2>${rows}</div>
+<aside class="card side"><dl><div><dt>Dátum</dt><dd>${long(e)}</dd></div><div><dt>Začiatok</dt><dd>${e.tm}</dd></div><div><dt>Miesto</dt><dd>${esc(e.pl)}</dd></div><div><dt>Praktické hodiny</dt><dd>+${e.h} h za účasť</dd></div><div><dt>Obsadenosť</dt><dd>${taken(e)} z ${cap(e)} miest</dd></div></dl><button class="btn o w" data-a="ics" data-e="${id}">Pridať do kalendára</button></aside></div>`}
+function calendar(){const first=new Date(cal.y,cal.m,1),off=(first.getDay()+6)%7,n=new Date(cal.y,cal.m+1,0).getDate(),tk=ymd(new Date());let cells='<div></div>'.repeat(off);
+for(let d=1;d<=n;d++){const k=cal.y+'-'+pad(cal.m+1)+'-'+pad(d);cells+=`<button class="day${k===cal.sel?' sel':''}${k===tk?' today':''}" data-a="day" data-d="${k}"><span>${d}</span>${EV.filter(e=>e.d===k).map(e=>`<em style="background:${CAT[e.c].b};color:${CAT[e.c].c}">${esc(e.t)}</em>`).join('')}</button>`}
+const sel=EV.filter(e=>e.d===cal.sel);
+return `<div class="calh"><h1>${up1(first.toLocaleDateString('sk-SK',{month:'long',year:'numeric'}))}</h1><div><button class="ib" data-a="mo" data-v="-1" aria-label="Predchádzajúci mesiac">‹</button> <button class="ib" data-a="mo" data-v="0">Dnes</button> <button class="ib" data-a="mo" data-v="1" aria-label="Ďalší mesiac">›</button></div></div><div class="cal">${['Po','Ut','St','Št','Pi','So','Ne'].map(x=>`<b>${x}</b>`).join('')}${cells}</div><h2>${new Date(cal.sel+'T00:00').toLocaleDateString('sk-SK',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h2>${sel.length?`<div class="grid">${sel.map(card).join('')}</div>`:'<div class="empty">Na tento deň nie je žiadna akcia.</div>'}`}
+function board(){const r=Object.values(db.users).map(u=>({u,h:hours(u.u),n:done(u.u).length})).sort((a,b)=>b.h-a.h||b.n-a.n||a.u.first.localeCompare(b.u.first));
+return `<h1>Rebríček</h1><p class="mut">Poradie podľa odpracovaných praktických hodín.</p><div class="card" style="margin-top:20px">${r.map((x,i)=>`<div class="row${x.u.u===db.me?' me':''}"><span class="rk">${i+1}</span><span class="av">${ini(x.u)}</span><div><b>${esc(x.u.first+' '+x.u.last)}</b><small>${esc(x.u.cls)}</small></div><b>${x.h} h</b></div>`).join('')}</div><p class="mut" style="margin-top:14px">Zatiaľ sa tu zobrazujú len účty vytvorené v tomto prehliadači. Spoločný rebríček pre celú školu potrebuje databázu (pozri README).</p>`}
+function profile(){const u=db.users[db.me],h=hours(db.me),dn=done(db.me),mp=evOf(db.me).sort((a,b)=>dt(a)-dt(b));
+const B=[['Prvé kroky','Prvá odpracovaná akcia',dn.length>0,'ci'],['Stálica','5 odpracovaných akcií',dn.length>=5,'tr'],['Desiatka','10 hodín praxe',h>=10,'sq'],['Svadobný majster','Odpracovaná svadba',dn.some(e=>e.k==='Svadba'),'sq']];
+return `<div class="hrs" style="margin-top:28px"><span class="av" style="width:64px;height:64px;font-size:22px;justify-self:auto">${ini(u)}</span><div><h1 style="margin:0">${esc(u.first+' '+u.last)}</h1><small>${esc(u.cls)} · @${esc(u.u)}</small></div></div>
+<div class="two2" style="margin-top:20px"><div class="card hrs">${ring(h)}<div><h3>Praktické hodiny</h3><small>Odpracované akcie: ${dn.length}</small></div></div><div class="card"><h3>Odznaky</h3><div class="bds">${B.map(b=>`<div class="bd${b[2]?' on':''}">${shape(b[3],20)}<div><b>${b[0]}</b><small>${b[1]}</small></div></div>`).join('')}</div></div></div>
+<h2>Moje akcie</h2>${mp.length?`<div class="grid">${mp.map(card).join('')}</div>`:'<div class="empty">Zatiaľ nemáš žiadne prihlásenia.<br><a class="btn b" href="#/" style="margin-top:12px">Pozrieť akcie</a></div>'}
+<h2>Nastavenia účtu</h2><div class="two2"><form class="card" data-f="prof"><h3>Údaje</h3><label>Meno<input name="first" value="${esc(u.first)}" required></label><label>Priezvisko<input name="last" value="${esc(u.last)}" required></label><label>Trieda<input name="cls" value="${esc(u.cls)}" required></label><button class="btn b w">Uložiť zmeny</button></form>
+<form class="card" data-f="pw"><h3>Zmena hesla</h3><label>Aktuálne heslo<input name="old" type="password" autocomplete="current-password" required></label><label>Nové heslo<input name="nw" type="password" minlength="6" placeholder="Aspoň 6 znakov" autocomplete="new-password" required></label><button class="btn w">Zmeniť heslo</button><button type="button" class="btn red w" data-a="out">Odhlásiť sa</button></form></div>`}
+const auth=()=>`<div class="authw"><div class="logo">${LOGO}HAHUB</div><h1>${A.reg?'Vytvor si účet':'Vitaj späť'}</h1><p class="mut">Akcie, praktické hodiny a rebríček Hotelovej akadémie Košice.</p><form class="card" data-f="${A.reg?'reg':'log'}">${A.reg?'<div class="f2"><label>Meno<input name="first" autocomplete="given-name" required></label><label>Priezvisko<input name="last" autocomplete="family-name" required></label></div><label>Trieda<input name="cls" placeholder="napr. 3.B" required></label>':''}<label>Používateľské meno<input name="u" autocomplete="username" required></label><label>Heslo<input name="pw" type="password" minlength="6" placeholder="Aspoň 6 znakov" autocomplete="${A.reg?'new-password':'current-password'}" required></label><p class="err" id="err" role="alert"></p><button class="btn b w">${A.reg?'Vytvoriť účet':'Prihlásiť sa'}</button></form><button type="button" class="link" data-a="am">${A.reg?'Už máš účet? Prihlás sa':'Si tu nový? Vytvor si účet'}</button></div>`;
+/* ===== Router ===== */
+function render(){const app=$('#app'),[r,id]=location.hash.slice(2).split('/'),u=db.users[db.me];
+if(!u){db.me=null;$('header').hidden=true;app.innerHTML=auth();return}
+$('header').hidden=false;$('#me').textContent=ini(u);
+$('#tabs').innerHTML=[['','Prehľad'],['kalendar','Kalendár'],['rebricek','Rebríček'],['profil','Profil']].map(([k,n])=>{const on=r===k||(k===''&&(r==='akcia'||!r));return `<a href="#/${k}" class="${on?'on':''}"${on?' aria-current="page"':''}>${n}</a>`}).join('');
+app.innerHTML=({akcia:()=>detail(id),kalendar:calendar,rebricek:board,profil:profile}[r]||home)()}
+/* ===== Udalosti ===== */
+addEventListener('hashchange',()=>{scrollTo(0,0);render()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){F.q=e.target.value;$('#grid').innerHTML=list()}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,id=b.dataset.e,e=EV.find(x=>x.id===id);
+if(a==='st'||a==='ct'){if(a==='st')F.s=v;else F.c=F.c===v?'':v;$('#chips').innerHTML=chips();$('#grid').innerHTML=list()}
+else if(a==='go')$('#grid').scrollIntoView({behavior:'smooth'});
+else if(a==='join'){const p=b.dataset.p;if(past(e))return;if(taken(e,p)>=e.pos[p])return toast('Táto pozícia je už obsadená.');db.signups=db.signups.filter(s=>!(s.e===id&&s.u===db.me));db.signups.push({u:db.me,e:id,pos:p});save();render();toast('Prihlásenie na pozíciu '+p+' je uložené.')}
+else if(a==='leave'){db.signups=db.signups.filter(s=>!(s.e===id&&s.u===db.me));save();render();toast('Odhlásenie je uložené.')}
+else if(a==='ics')ics(e);
+else if(a==='day'){cal.sel=b.dataset.d;render()}
+else if(a==='mo'){if(v==='0'){const t=new Date();cal.y=t.getFullYear();cal.m=t.getMonth();cal.sel=ymd(t)}else{const d=new Date(cal.y,cal.m+ +v,1);cal.y=d.getFullYear();cal.m=d.getMonth();cal.sel=ymd(d)}render()}
+else if(a==='am'){A.reg=!A.reg;render()}
+else if(a==='out'){db.me=null;save();location.hash='#/';render()}});
+document.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,t=f.dataset.f,v=Object.fromEntries(new FormData(f)),err=m=>{const x=$('#err');x?x.textContent=m:toast(m)};
+if(t==='reg'){const u=v.u.trim().toLowerCase();if(db.users[u])return err('Toto používateľské meno už existuje.');db.users[u]={u,first:v.first.trim(),last:v.last.trim(),cls:v.cls.trim(),pw:await sha(v.pw)};db.me=u;save();location.hash='#/';render();toast('Účet je vytvorený.')}
+else if(t==='log'){const u=v.u.trim().toLowerCase(),x=db.users[u];if(!x||x.pw!==await sha(v.pw))return err('Meno alebo heslo nesedí.');db.me=u;save();location.hash='#/';render()}
+else if(t==='prof'){Object.assign(db.users[db.me],{first:v.first.trim(),last:v.last.trim(),cls:v.cls.trim()});save();render();toast('Zmeny sú uložené.')}
+else if(t==='pw'){const x=db.users[db.me];if(x.pw!==await sha(v.old))return err('Aktuálne heslo nesedí.');x.pw=await sha(v.nw);save();f.reset();toast('Heslo je zmenené.')}});
+$('.logo').innerHTML=LOGO+'HAHUB';render();
+</script>
+</body>
+</html>
